@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const subjectSchema = new mongoose.Schema(
   {
@@ -26,4 +26,4 @@ const subjectSchema = new mongoose.Schema(
 
 subjectSchema.index({ userId: 1, name: 1 }, { unique: true });
 
-module.exports = mongoose.model("Subject", subjectSchema);
+export default  mongoose.model("Subject", subjectSchema);

@@ -1,7 +1,7 @@
-const AttendanceLog = require("../models/AttendanceLog");
-const mongoose = require("mongoose");
+import AttendanceLog from "../models/AttendenceLog.js";
+import mongoose from "mongoose";
 
-exports.addAttendance = async (req, res, next) => {
+export const addAttendance = async (req, res, next) => {
   try {
     const log = await AttendanceLog.create(req.body);
     res.status(201).json(log);
@@ -10,7 +10,7 @@ exports.addAttendance = async (req, res, next) => {
   }
 };
 
-exports.getSummary = async (req, res, next) => {
+export const getSummary = async (req, res, next) => {
   try {
     const { userId } = req.query;
 
@@ -31,7 +31,7 @@ exports.getSummary = async (req, res, next) => {
   }
 };
 
-exports.getHistory = async (req, res, next) => {
+export const getHistory = async (req, res, next) => {
   try {
     const history = await AttendanceLog.find({
       subjectId: req.params.subjectId,

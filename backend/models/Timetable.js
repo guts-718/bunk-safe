@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const timetableSchema = new mongoose.Schema(
   {
@@ -30,4 +30,4 @@ const timetableSchema = new mongoose.Schema(
 
 timetableSchema.index({ userId: 1, dayOfWeek: 1 });
 
-module.exports = mongoose.model("Timetable", timetableSchema);
+export default  mongoose.model("Timetable", timetableSchema);

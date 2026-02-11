@@ -1,10 +1,11 @@
-const express = require("express");
+import express from "express";
+import {createSubject, getSubjects, updateSubject, deleteSubject} from "../controllers/subject.controller.js";
 const router = express.Router();
-const controller = require("../controllers/subject.controller");
 
-router.post("/", controller.createSubject);
-router.get("/", controller.getSubjects);
-router.put("/:id", controller.updateSubject);
-router.delete("/:id", controller.deleteSubject);
 
-module.exports = router;
+router.post("/", createSubject);
+router.get("/", getSubjects);
+router.put("/:id", updateSubject);
+router.delete("/:id", deleteSubject);
+
+export default router;

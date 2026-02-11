@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const attendanceLogSchema = new mongoose.Schema(
   {
@@ -41,4 +41,4 @@ const attendanceLogSchema = new mongoose.Schema(
 attendanceLogSchema.index({ userId: 1, date: 1 });
 attendanceLogSchema.index({ subjectId: 1, date: 1 });
 
-module.exports = mongoose.model("AttendanceLog", attendanceLogSchema);
+export default mongoose.model("AttendanceLog", attendanceLogSchema);

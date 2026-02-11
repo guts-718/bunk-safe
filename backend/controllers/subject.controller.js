@@ -1,6 +1,6 @@
-const Subject = require("../models/Subject");
+import Subject from "../models/Subject.js";
 
-exports.createSubject = async (req, res, next) => {
+export const createSubject = async (req, res, next) => {
   try {
     const { userId, name, targetPercentage } = req.body;
 
@@ -16,7 +16,7 @@ exports.createSubject = async (req, res, next) => {
   }
 };
 
-exports.getSubjects = async (req, res, next) => {
+export const getSubjects = async (req, res, next) => {
   try {
     const { userId } = req.query;
 
@@ -28,7 +28,7 @@ exports.getSubjects = async (req, res, next) => {
   }
 };
 
-exports.updateSubject = async (req, res, next) => {
+export const updateSubject = async (req, res, next) => {
   try {
     const subject = await Subject.findByIdAndUpdate(
       req.params.id,
@@ -42,7 +42,7 @@ exports.updateSubject = async (req, res, next) => {
   }
 };
 
-exports.deleteSubject = async (req, res, next) => {
+export const deleteSubject = async (req, res, next) => {
   try {
     await Subject.findByIdAndUpdate(req.params.id, {
       isActive: false,

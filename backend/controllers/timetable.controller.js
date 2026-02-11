@@ -1,15 +1,16 @@
-const Timetable = require("../models/Timetable");
+import Timetable from "../models/Timetable.js";
 
-exports.addTimetableEntry = async (req, res, next) => {
+export const addTimetableEntry = async (req, res, next) => {
   try {
     const entry = await Timetable.create(req.body);
     res.status(201).json(entry);
   } catch (err) {
     next(err);
   }
-};
+}
 
-exports.getTimetable = async (req, res, next) => {
+
+export const getTimetable = async (req, res, next) => {
   try {
     const { userId } = req.query;
 
@@ -22,7 +23,7 @@ exports.getTimetable = async (req, res, next) => {
   }
 };
 
-exports.updateTimetableEntry = async (req, res, next) => {
+export const updateTimetableEntry = async (req, res, next) => {
   try {
     const updated = await Timetable.findByIdAndUpdate(
       req.params.id,
@@ -36,7 +37,7 @@ exports.updateTimetableEntry = async (req, res, next) => {
   }
 };
 
-exports.deleteTimetableEntry = async (req, res, next) => {
+export const deleteTimetableEntry = async (req, res, next) => {
   try {
     await Timetable.findByIdAndDelete(req.params.id);
     res.json({ message: "Timetable entry deleted" });
